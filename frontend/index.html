@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concert Crowdfunding DApp</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🎵 Concert Crowdfunding</h1>
+                    <p class="tagline">Decentralized funding for music festivals</p>
+                </div>
+                <div class="wallet-section">
+                    <button id="connectWallet" class="btn btn-primary">
+                        Connect MetaMask
+                    </button>
+                    <div id="walletInfo" class="wallet-info" style="display: none;">
+                        <div class="wallet-details">
+                            <div class="wallet-item">
+                                <span class="label">Account:</span>
+                                <span id="accountAddress" class="value address"></span>
+                            </div>
+                            <div class="wallet-item">
+                                <span class="label">ETH Balance:</span>
+                                <span id="ethBalance" class="value"></span>
+                            </div>
+                            <div class="wallet-item">
+                                <span class="label">MFT Balance:</span>
+                                <span id="mftBalance" class="value"></span>
+                            </div>
+                        </div>
+                        <button id="disconnectWallet" class="btn btn-secondary btn-sm">
+                            Disconnect
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Network Warning -->
+            <div id="networkWarning" class="alert alert-warning" style="display: none;">
+                ⚠️ Please switch to Sepolia Testnet in MetaMask
+            </div>
+
+            <!-- Create Campaign Section -->
+            <section class="section create-campaign-section">
+                <div class="section-header">
+                    <h2>Create New Campaign</h2>
+                    <p>Launch a crowdfunding campaign for your music event</p>
+                </div>
+                <form id="createCampaignForm" class="campaign-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="concertName">Concert/Festival Name *</label>
+                            <input type="text" id="concertName" placeholder="e.g., Summer Music Festival 2024" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="artistName">Artist/Band Name *</label>
+                            <input type="text" id="artistName" placeholder="e.g., The Rolling Stones" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="venue">Venue Location *</label>
+                            <input type="text" id="venue" placeholder="e.g., Madison Square Garden, New York" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="goalAmount">Funding Goal (ETH) *</label>
+                            <input type="number" id="goalAmount" placeholder="e.g., 10" step="0.01" min="0.01" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="duration">Campaign Duration (days) *</label>
+                            <input type="number" id="duration" placeholder="e.g., 30" min="1" max="90" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Campaign Description *</label>
+                        <textarea id="description" rows="4" placeholder="Describe your music event, what makes it special, and how the funds will be used..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large">
+                        Create Campaign
+                    </button>
+                </form>
+            </section>
+
+            <!-- Campaigns List Section -->
+            <section class="section campaigns-section">
+                <div class="section-header">
+                    <h2>Active Campaigns</h2>
+                    <p>Support your favorite music events</p>
+                </div>
+                <div id="loadingCampaigns" class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading campaigns...</p>
+                </div>
+                <div id="noCampaigns" class="no-campaigns" style="display: none;">
+                    <p>No campaigns yet. Be the first to create one!</p>
+                </div>
+                <div id="campaignsList" class="campaigns-grid"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Concert Crowdfunding DApp. Built on Ethereum. Educational purposes only.</p>
+            <p class="footer-links">
+                <a href="https://sepoliafaucet.com/" target="_blank">Get Test ETH</a> |
+                <a href="https://sepolia.etherscan.io/" target="_blank">Sepolia Explorer</a> |
+                <a href="https://github.com" target="_blank">GitHub</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modal for Transaction Status -->
+    <div id="transactionModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Processing Transaction</h3>
+            <div id="modalBody">
+                <div class="spinner"></div>
+                <p id="modalMessage">Please confirm the transaction in MetaMask...</p>
+            </div>
+            <button id="modalClose" class="btn btn-secondary" style="display: none;">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.ethers.io/lib/ethers-5.7.2.umd.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
